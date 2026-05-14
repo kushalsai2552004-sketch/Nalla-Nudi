@@ -1,0 +1,26 @@
+{
+  "entities": {
+    "TechnicalTerm": {
+      "title": "Technical Term",
+      "description": "A technical term with Kannada meaning and explanation.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "englishWord": { "type": "string" },
+        "kannadaMeaning": { "type": "string" },
+        "pronunciation": { "type": "string" },
+        "subject": { "type": "string", "enum": ["Science", "Mathematics", "Commerce", "Computer Science"] },
+        "explanation": { "type": "string" },
+        "exampleSentence": { "type": "string" },
+        "relatedTerms": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["id", "englishWord", "kannadaMeaning", "subject"]
+    }
+  },
+  "firestore": {
+    "users/{userId}/favorites/{termId}": {
+      "schema": "TechnicalTerm",
+      "description": "User's saved technical terms."
+    }
+  }
+}

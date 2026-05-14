@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Technical Terms Favorites
+    match /users/{userId}/favorites/{termId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidId(termId) && (
+        request.resource.data.keys().hasAll(['id', 'englishWord', 'kannadaMeaning', 'subject']) &&
+        request.resource.data.englishWord is string &&
+        request.resource.data.englishWord.size() <= 200
+      );
+      allow delete: if isOwner(userId);
+    }
+  }
+}

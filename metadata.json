@@ -1,0 +1,6 @@
+{
+  "name": "Nalla-Nudi",
+  "description": "AI Powered Technical Dictionary for Kannada Medium Students to understand English technical terms in Science, Math, Commerce, and Computer Science.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}
